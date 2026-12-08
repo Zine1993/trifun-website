@@ -1,0 +1,40 @@
+{
+  "slug": "narraia",
+  "name": "Narraia",
+  "summary": {
+    "en": "Experience character-led stories inspired by Chinese classics. Follow authored storylines, make meaningful choices, and discover where a different decision can lead.",
+    "zh": "以角色的视角走进中国经典故事。在精心编写的剧情中作出选择，探索人物关系与不同结局，感受另一种人生。"
+  },
+  "tagline": {
+    "en": "Step into a story. Choose your path.",
+    "zh": "走进故事，作出你的选择。"
+  },
+  "links": [
+    {
+      "url": "https://play.google.com/store/apps/details?id=com.narraia.ai",
+      "label": {
+        "en": "Get it on Google Play",
+        "zh": "在 Google Play 下载"
+      }
+    },
+    {
+      "url": "https://narraia.cn.mt/",
+      "label": {
+        "en": "Narraia website",
+        "zh": "Narraia 产品官网"
+      }
+    }
+  ],
+  "pages": {
+    "privacy": "privacy.html",
+    "terms": "terms.html",
+    "support": "support.html",
+    "delete-account": "delete-account.html"
+  },
+  "support_email": "crazyrabbitnow@gmail.com",
+  "originals": {
+    "privacy": "https://narraia.cn.mt/legal/privacy.html",
+    "terms": "https://narraia.cn.mt/legal/terms.html",
+    "delete-account": "https://narraia.cn.mt/legal/delete-account.html"
+  }
+}

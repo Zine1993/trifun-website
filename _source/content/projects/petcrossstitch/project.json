@@ -1,0 +1,29 @@
+{
+  "slug": "petcrossstitch",
+  "name": "PetCrossStitch",
+  "summary": {
+    "en": "Turn a pet photo into a printable cross-stitch pattern. Compare three detail levels, find matching DMC threads, and bring a familiar face to life by hand.",
+    "zh": "将宠物照片变成可打印的十字绣图纸。比较三种细节等级，匹配真实 DMC 绣线，用一针一线留住熟悉的模样。"
+  },
+  "tagline": {
+    "en": "A favorite face. One stitch at a time.",
+    "zh": "把心爱的宠物，绣进日常。"
+  },
+  "links": [
+    {
+      "url": "https://petcrossstitch.us.ci/",
+      "label": {
+        "en": "Open PetCrossStitch",
+        "zh": "打开 PetCrossStitch"
+      }
+    }
+  ],
+  "pages": {
+    "privacy": "privacy.html",
+    "support": "support.html"
+  },
+  "originals": {
+    "privacy": "https://petcrossstitch.us.ci/privacy/",
+    "support": "https://petcrossstitch.us.ci/support/"
+  }
+}
