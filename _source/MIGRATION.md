@@ -1,6 +1,6 @@
 # trifun 官网迁移记录
 
-核对日期为 2026-12-08。现有官网仓库为 Zine1993/trifun-website，本工作区是静态文件副本。首次整理收录 PetCrossStitch 与 Narraia。2026-12-09 按开发者要求增列 Blocks & Worms。下表的新路径均相对于 https://trifun.top 。
+核对日期为 2026-12-08。现有官网仓库为 Zine1993/trifun-website，本工作区是静态文件副本。首次整理收录 PetCrossStitch 与 Narraia。2026-12-09 按开发者要求增列 Blocks & Worms。下表记录首次迁移时的情况。之后按开发者要求，全站改为英文并统一使用 hello@trifun.top，含旧版 App 引用的兼容页。新路径均相对于 https://trifun.top 。
 
 | 归属 | 旧地址 | 目标路径 | 内容与旧入口处理 |
 | --- | --- | --- | --- |
@@ -23,7 +23,7 @@ Narraia 旧 .html 链接在原平台跳至对应的无扩展名地址，两个�
 
 ## 待核资料
 
-- PetCrossStitch 暂无已确认的独立用户协议、账号删除说明。原隐私和售后正文未标政策日期。原站客服地址 crazyrabbittnow@gmail.com 比 Narraia 的 crazyrabbitnow@gmail.com 多一个 t，官网联络地址为 crazyrabbit@gmail.com。三个拼写沿用各自来源，邮箱收件能力未经送信测试。
+- PetCrossStitch 暂无已确认的独立用户协议、账号删除说明。原隐私和售后正文未标政策日期。官网展示与邮件链接统一取自 content/site.json 的 contact 字段。
 - Narraia 原协议具体描述 Google Play 购买及退款，原隐私还涉及 iOS 购买。两份正式正文按原文保留，请产品方核对协议是否需要更新。Apple 公开目录以包名 com.narraia.ai 在美国、台湾地区查到 Narraia（ID 6842821728），中国大陆目录结果为 0。2026-12-09 已核实美国 App Store 商品页，并加入首页及 Narraia 详情页。
 - Narraia 原产品网址已改为介绍页，网页版阅读已关闭。PetCrossStitch 已有支付和订单恢复流程。首页旧的网页版阅读和免费测试标签均撤下。
 

@@ -1,6 +1,6 @@
 # trifun 官网
 
-个人项目资料站，沿用原站 HTML、CSS、项目图片和中英切换。Python 3 标准库在发布前生成完整 HTML。规范域名统一读取 CNAME。工作区内的 dist 是可部署网站。
+个人项目资料站，沿用原站 HTML、CSS、项目图片和移动导航。Python 3 标准库在发布前生成完整 HTML。规范域名统一读取 CNAME。工作区内的 dist 是可部署网站。
 
 ## 构建与预览
 
@@ -20,7 +20,7 @@ python3 tools/preview.py --port 8080
 | content/site.json | 首页收录顺序、主推作品、工作室联系人和公开资源清单 |
 | content/projects/<slug>/project.json | 独立显示名、简介、可验证链接、实际存在的文档及来源 |
 | content/projects/<slug>/ | 项目专属正文；overview.html 为介绍补充，visual.html 为可选图片 |
-| content/website-privacy.html | 官网中英文隐私说明，与产品政策分别保存 |
+| content/website-privacy.html | 官网英文隐私说明，与产品政策分别保存 |
 | templates/、site.js、styles.css | 页面框架、首页、浏览器交互及样式 |
 | legacy/ | 已被 App 或其他服务引用的旧文件，按原路径发布 |
 | tools/source-hashes.json | 从原产品站正文提取的校验指纹；只有经确认的政策修订才应更新 |
@@ -33,7 +33,7 @@ python3 tools/preview.py --port 8080
 | Narraia | /narraia/、/narraia/privacy、/narraia/terms、/narraia/support、/narraia/delete-account |
 | Blocks & Worms | /blocks-and-worms/、/blocks-and-worms/privacy、/blocks-and-worms/support、/blocks-and-worms/delete-account |
 
-公开页面可直接读取。切换界面语言通过 URL 查询参数传递，产品政策保留原有语言版本。
+公开页面可直接读取。所有公开页面仅提供英文。旧链接的 lang 查询参数不影响页面内容。
 
 ## 发布
 
@@ -48,6 +48,6 @@ python3 tools/preview.py --port 8080
 
 1. 在 content/projects/ 下创建稳定的小写英文 slug 目录，添加 project.json。参照现有项目设置 slug、name、summary、tagline。可选的 icon、category、pitch 分别用于产品图标、类型和作品卡片说明。主推作品由 content/site.json 的 featured 指定。显示名称可以单独修改。links 只列已确认的产品或商店入口，缺少时省略。App Store 和 Google Play 链接可分别设置 store 为 app-store 或 google-play，首页及详情页自动使用对应官方徽章。
 2. 添加 overview.html，按需添加 visual.html 并在 content/site.json 的 assets 中登记本地图片。视觉素材可省略。
-3. 将已有原文分别保存为 HTML 片段，按实际资料在 pages 中登记 privacy、terms、support、delete-account。每个正文包含自己的标题。如果仅有产品官方客服邮箱，support 片段可配合 support_email 自动生成标题和邮件链接。原文不要包含站点外壳或追踪脚本。若有原站地址，在 originals 中记录。
+3. 将已有原文分别保存为 HTML 片段，按实际资料在 pages 中登记 privacy、terms、support、delete-account。每个正文包含自己的标题。支持与政策片段使用 {{contact}} 引用 content/site.json 中的统一联系邮箱，可用于正文及 mailto 链接。原文不要包含站点外壳或追踪脚本。若有原站地址，在 originals 中记录。
 4. 经确认收录后，将 slug 加入 content/site.json 的 projects 数组，构建会自动生成首页卡片、详情、同项目导航和已有文档路径。
 5. 对照原文、日期和来源核验新增页面，有需长期防回归的原文时在 tools/source-hashes.json 中登记其原始正文指纹。构建后按上述流程验证及发布。

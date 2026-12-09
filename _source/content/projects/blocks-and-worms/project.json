@@ -2,36 +2,20 @@
   "slug": "blocks-and-worms",
   "name": "Blocks & Worms",
   "icon": "blockworm-icon.webp",
-  "category": {
-    "en": "Puzzle game",
-    "zh": "益智游戏"
-  },
-  "pitch": {
-    "en": "Rotate and fit colourful blocks to line up the holes and guide each little worm home.",
-    "zh": "旋转并摆放彩色积木，对准洞口，带每一只小虫回家。"
-  },
-  "tagline": {
-    "en": "Find a way home for every worm.",
-    "zh": "给每一只小虫找到回家的路。"
-  },
-  "summary": {
-    "en": "Tap to rotate a piece, then drag it onto the board. Match each worm to a hole while leaving space for the shapes still in your tray.",
-    "zh": "点击积木调整方向，再把它拖到棋盘上。让小虫对准洞口，同时为剩下的积木留出空间。"
-  },
+  "category": "Puzzle game",
+  "pitch": "Rotate and fit colourful blocks to line up the holes and guide each little worm home.",
+  "tagline": "Find a way home for every worm.",
+  "summary": "Tap to rotate a piece, then drag it onto the board. Match each worm to a hole while leaving space for the shapes still in your tray.",
   "links": [
     {
       "url": "https://play.google.com/store/apps/details?id=com.trifun.blockworm",
       "store": "google-play",
-      "label": {
-        "en": "Get it on Google Play",
-        "zh": "在 Google Play 下载"
-      }
+      "label": "Get it on Google Play"
     }
   ],
   "pages": {
     "privacy": "privacy.html",
     "support": "support.html",
     "delete-account": "delete-account.html"
-  },
-  "support_email": "crazyrabbit@gmail.com"
+  }
 }

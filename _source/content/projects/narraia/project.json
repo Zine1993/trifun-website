@@ -1,37 +1,22 @@
 {
   "slug": "narraia",
   "name": "Narraia",
-  "summary": {
-    "en": "Experience character-led stories inspired by Chinese classics. Follow authored storylines, make meaningful choices, and discover where a different decision can lead.",
-    "zh": "以角色的视角走进中国经典故事。在精心编写的剧情中作出选择，探索人物关系与不同结局，感受另一种人生。"
-  },
-  "tagline": {
-    "en": "Step into a story. Choose your path.",
-    "zh": "走进故事，作出你的选择。"
-  },
+  "summary": "Experience character-led stories inspired by Chinese classics. Follow authored storylines, make meaningful choices, and discover where a different decision can lead.",
+  "tagline": "Step into a story. Choose your path.",
   "links": [
     {
       "url": "https://apps.apple.com/us/app/narraia/id6842821728",
-      "label": {
-        "en": "Download on the App Store",
-        "zh": "在 App Store 下载"
-      },
+      "label": "Download on the App Store",
       "store": "app-store"
     },
     {
       "url": "https://play.google.com/store/apps/details?id=com.narraia.ai",
-      "label": {
-        "en": "Get it on Google Play",
-        "zh": "在 Google Play 下载"
-      },
+      "label": "Get it on Google Play",
       "store": "google-play"
     },
     {
       "url": "https://narraia.cn.mt/",
-      "label": {
-        "en": "Narraia website",
-        "zh": "Narraia 产品官网"
-      },
+      "label": "Narraia website",
       "detail_only": true
     }
   ],
@@ -41,19 +26,12 @@
     "support": "support.html",
     "delete-account": "delete-account.html"
   },
-  "support_email": "crazyrabbitnow@gmail.com",
   "originals": {
     "privacy": "https://narraia.cn.mt/legal/privacy.html",
     "terms": "https://narraia.cn.mt/legal/terms.html",
     "delete-account": "https://narraia.cn.mt/legal/delete-account.html"
   },
   "icon": "narraia-icon.webp",
-  "category": {
-    "en": "Interactive fiction",
-    "zh": "互动小说"
-  },
-  "pitch": {
-    "en": "Read Chinese classics through the eyes of their characters. Choose what happens next.",
-    "zh": "从人物的视角重读中国经典。在故事的转折处，决定下一步。"
-  }
+  "category": "Interactive fiction",
+  "pitch": "Read Chinese classics through the eyes of their characters. Choose what happens next."
 }
