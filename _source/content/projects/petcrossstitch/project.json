@@ -25,5 +25,14 @@
   "originals": {
     "privacy": "https://petcrossstitch.us.ci/privacy/",
     "support": "https://petcrossstitch.us.ci/support/"
+  },
+  "icon": "petcrossstitch-mark.svg",
+  "category": {
+    "en": "Creative tool",
+    "zh": "创作工具"
+  },
+  "pitch": {
+    "en": "Turn a pet portrait into a printable cross-stitch chart with matching DMC thread colours.",
+    "zh": "把宠物照片变成可打印的十字绣图纸，配上对应的 DMC 绣线色号。"
   }
 }

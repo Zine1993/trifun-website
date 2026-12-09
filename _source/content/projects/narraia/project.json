@@ -11,18 +11,28 @@
   },
   "links": [
     {
+      "url": "https://apps.apple.com/us/app/narraia/id6842821728",
+      "label": {
+        "en": "Download on the App Store",
+        "zh": "在 App Store 下载"
+      },
+      "store": "app-store"
+    },
+    {
       "url": "https://play.google.com/store/apps/details?id=com.narraia.ai",
       "label": {
         "en": "Get it on Google Play",
         "zh": "在 Google Play 下载"
-      }
+      },
+      "store": "google-play"
     },
     {
       "url": "https://narraia.cn.mt/",
       "label": {
         "en": "Narraia website",
         "zh": "Narraia 产品官网"
-      }
+      },
+      "detail_only": true
     }
   ],
   "pages": {
@@ -36,5 +46,14 @@
     "privacy": "https://narraia.cn.mt/legal/privacy.html",
     "terms": "https://narraia.cn.mt/legal/terms.html",
     "delete-account": "https://narraia.cn.mt/legal/delete-account.html"
+  },
+  "icon": "narraia-icon.webp",
+  "category": {
+    "en": "Interactive fiction",
+    "zh": "互动小说"
+  },
+  "pitch": {
+    "en": "Read Chinese classics through the eyes of their characters. Choose what happens next.",
+    "zh": "从人物的视角重读中国经典。在故事的转折处，决定下一步。"
   }
 }

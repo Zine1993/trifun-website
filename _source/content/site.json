@@ -1,13 +1,21 @@
 {
   "contact": "crazyrabbit@gmail.com",
   "projects": [
-    "petcrossstitch",
-    "narraia"
+    "narraia",
+    "blocks-and-worms",
+    "petcrossstitch"
   ],
   "assets": [
     "pet-pattern.png",
     "pet-photo.webp",
     "narraia-mulan.webp",
-    "hero-visual.jpg"
-  ]
+    "hero-visual.jpg",
+    "narraia-icon.webp",
+    "blockworm-icon.webp",
+    "blockworm-cover.webp",
+    "petcrossstitch-mark.svg",
+    "app-store.svg",
+    "google-play.png"
+  ],
+  "featured": "narraia"
 }

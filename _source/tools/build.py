@@ -57,13 +57,40 @@ def visual(project):
     return path.read_text() if path.is_file() else ""
 
 
-def card(project):
+def product_links(project, home=False):
+    links = []
+    badges = {"app-store": "app-store.svg", "google-play": "google-play.png"}
+    for item in project.get("links", []):
+        if home and item.get("detail_only"):
+            continue
+        label = item["label"]
+        store = item.get("store")
+        if store:
+            image = (f'<img src="/assets/{badges[store]}" alt="{escape(label["en"])}" '
+                     f'data-alt-en="{escape(label["en"])}" data-alt-zh="{escape(label["zh"])}">')
+            links.append(link(item["url"], image, "store-badge " + store))
+        else:
+            links.append(link(item["url"], bilingual(**label) + ' <span aria-hidden="true">↗</span>', "web-link"))
+    return '<div class="product-links">' + " ".join(links) + "</div>"
+
+
+def product_icon(project):
+    if not project.get("icon"):
+        return ""
+    return f'<img class="product-icon" src="/assets/{escape(project["icon"])}" width="64" height="64" alt="">'
+
+
+def card(project, featured=False):
     slug = project["slug"]
     name = escape(project["name"])
+    category = bilingual(**project["category"]) if project.get("category") else ""
     details = link(f"/{slug}/", bilingual("Project details", "查看项目") + ' <span aria-hidden="true">→</span>', "project-link")
-    return f'''<article class="project-card" id="{slug}">{visual(project)}
-    <div class="project-body"><h3>{link(f"/{slug}/", name)}</h3>
-    <p class="project-description">{bilingual(**project["summary"])}</p>{details}</div></article>'''
+    style = "feature" if featured else "work-card"
+    return f'''<article class="{style}" id="{slug}"><div class="artwork">{visual(project)}</div>
+    <div class="project-body"><div class="product-identity">{product_icon(project)}
+    <div><p class="category">{category}</p><h2>{link(f"/{slug}/", name)}</h2></div></div>
+    <p class="pitch">{bilingual(**project.get("pitch", project["summary"]))}</p>
+    {product_links(project, home=True)}{details}</div></article>'''
 
 
 def project_nav(project, current=None):
@@ -83,14 +110,14 @@ def render_project(out, project):
     slug = project["slug"]
     name = project["name"]
     base = f"/{slug}/"
-    products = [link(item["url"], bilingual(**item["label"]), "btn btn-secondary") for item in project.get("links", [])]
+    products = product_links(project)
     overview = (project["folder"] / "overview.html").read_text()
     home = link("/#projects", bilingual("← Projects", "← 项目"), "back-link")
     main = f'''<main id="main" class="container detail-page">{home}
-    <div class="detail-grid"><div><h1>{escape(name)}</h1>
+    <div class="detail-grid"><div><div class="product-identity">{product_icon(project)}<h1>{escape(name)}</h1></div>
     <p class="project-tagline">{bilingual(**project["tagline"])}</p>
     <p class="project-description">{bilingual(**project["summary"])}</p>{overview}
-    <div class="cta-row">{" ".join(products)}</div></div>{visual(project)}</div>
+    {products}</div>{visual(project)}</div>
     {project_nav(project)}</main>'''
     page(out, slug + "/index.html", base, name + " · trifun", name + " · trifun", project["summary"]["en"], main)
     for kind, source in project["pages"].items():
@@ -119,11 +146,13 @@ def build(out):
     for source in (ROOT / "legacy").iterdir():
         if source.is_file():
             shutil.copy2(source, out / source.name)
+    featured = next(p for p in projects if p["slug"] == SITE["featured"])
     home = Template((ROOT / "templates/home.html").read_text()).substitute(
-        cards="\n".join(card(p) for p in projects), contact=escape(SITE["contact"]),
+        featured=card(featured, featured=True),
+        cards="\n".join(card(p) for p in projects if p is not featured), contact=escape(SITE["contact"]),
     )
-    page(out, "index.html", "/", "trifun · Creative tools & interactive stories", "trifun · 创作工具与互动故事",
-         "Independent creative tools and interactive stories by trifun.", home)
+    page(out, "index.html", "/", "trifun · Independent development studio", "trifun · 独立开发工作室",
+         "Games, interactive fiction and creative tools from trifun.", home)
     page(out, "privacy.html", "/privacy", "Website privacy · trifun", "网站隐私说明 · trifun",
          "Website privacy and email contact at trifun.", (CONTENT / "website-privacy.html").read_text())
     for project in projects:

@@ -1,6 +1,6 @@
 # trifun 官网迁移记录
 
-核对日期为 2026-12-08。现有官网仓库为 Zine1993/trifun-website，本工作区是静态文件副本。仅收录当前正式首页已展示、有独立产品资料的 PetCrossStitch 与 Narraia。下表的新路径均相对于 https://trifun.top 。
+核对日期为 2026-12-08。现有官网仓库为 Zine1993/trifun-website，本工作区是静态文件副本。首次整理收录 PetCrossStitch 与 Narraia。2026-12-09 按开发者要求增列 Blocks & Worms。下表的新路径均相对于 https://trifun.top 。
 
 | 归属 | 旧地址 | 目标路径 | 内容与旧入口处理 |
 | --- | --- | --- | --- |
@@ -15,8 +15,8 @@
 | Narraia | https://narraia.cn.mt/legal/delete-account.html | /narraia/delete-account | 保留两种语言的 App 内删除路径、邮件流程和时限 |
 | Narraia | 产品站及政策页联系邮箱 | /narraia/support | 整理原产品客服与删除入口 |
 | Opposite Go | /opposite-go-privacy.html | 原路径 | 从正式仓库原样复制并保留，不增加首页条目 |
-| Blocks & Worms | /blocks-and-worms-privacy.html | 原路径 | 同上 |
-| BlockWorm | /blocks-and-worms-data-deletion.html | 原路径 | 同上，保留与旧隐私页的互链 |
+| Blocks & Worms | /blocks-and-worms-privacy.html | /blocks-and-worms/privacy | 保留原路径与原文件，新页复用原文 |
+| Blocks & Worms | /blocks-and-worms-data-deletion.html | /blocks-and-worms/delete-account | 保留原路径与原文件，新页互链至本项目政策 |
 | 官网广告声明 | /app-ads.txt | 原路径 | 保留正式仓库文件 |
 
 Narraia 旧 .html 链接在原平台跳至对应的无扩展名地址，两个入口均需保留。旧域名由各产品维护，官网 301 规则无法作用于其他域名。新版上线后，先在旧政策页增加对应新地址，并保留原文。只有两个域名下业务均无需依赖旧页面中的操作时，再考虑在原平台设置逐条永久重定向。PetCrossStitch 产品站仍提供订单、客服、统计授权设置。通用 /terms、/privacy-policy 和 /privacy-policy.html 在正式站核对为 404，保持未找到。
@@ -24,7 +24,7 @@ Narraia 旧 .html 链接在原平台跳至对应的无扩展名地址，两个�
 ## 待核资料
 
 - PetCrossStitch 暂无已确认的独立用户协议、账号删除说明。原隐私和售后正文未标政策日期。原站客服地址 crazyrabbittnow@gmail.com 比 Narraia 的 crazyrabbitnow@gmail.com 多一个 t，官网联络地址为 crazyrabbit@gmail.com。三个拼写沿用各自来源，邮箱收件能力未经送信测试。
-- Narraia 原协议具体描述 Google Play 购买及退款，原隐私还涉及 iOS 购买。两份正式正文按原文保留，请产品方核对协议是否需要更新。Apple 公开目录以包名 com.narraia.ai 在美国、台湾地区查到 Narraia（ID 6842821728），中国大陆目录结果为 0。本次网络打开美国及台湾下载页均被转到中国大陆商店 Today，暂不展示 iOS 下载按钮。
+- Narraia 原协议具体描述 Google Play 购买及退款，原隐私还涉及 iOS 购买。两份正式正文按原文保留，请产品方核对协议是否需要更新。Apple 公开目录以包名 com.narraia.ai 在美国、台湾地区查到 Narraia（ID 6842821728），中国大陆目录结果为 0。2026-12-09 已核实美国 App Store 商品页，并加入首页及 Narraia 详情页。
 - Narraia 原产品网址已改为介绍页，网页版阅读已关闭。PetCrossStitch 已有支付和订单恢复流程。首页旧的网页版阅读和免费测试标签均撤下。
 
 ## 外部入口

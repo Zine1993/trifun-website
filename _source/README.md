@@ -17,7 +17,7 @@ python3 tools/preview.py --port 8080
 | 文件或目录 | 用途 |
 | --- | --- |
 | CNAME | 正式域名 |
-| content/site.json | 首页收录顺序、工作室联系人和公开资源清单 |
+| content/site.json | 首页收录顺序、主推作品、工作室联系人和公开资源清单 |
 | content/projects/<slug>/project.json | 独立显示名、简介、可验证链接、实际存在的文档及来源 |
 | content/projects/<slug>/ | 项目专属正文；overview.html 为介绍补充，visual.html 为可选图片 |
 | content/website-privacy.html | 官网中英文隐私说明，与产品政策分别保存 |
@@ -31,6 +31,7 @@ python3 tools/preview.py --port 8080
 | 工作室 | /、/privacy |
 | PetCrossStitch | /petcrossstitch/、/petcrossstitch/privacy、/petcrossstitch/support |
 | Narraia | /narraia/、/narraia/privacy、/narraia/terms、/narraia/support、/narraia/delete-account |
+| Blocks & Worms | /blocks-and-worms/、/blocks-and-worms/privacy、/blocks-and-worms/support、/blocks-and-worms/delete-account |
 
 公开页面可直接读取。切换界面语言通过 URL 查询参数传递，产品政策保留原有语言版本。
 
@@ -45,7 +46,7 @@ python3 tools/preview.py --port 8080
 
 ## 新增项目
 
-1. 在 content/projects/ 下创建稳定的小写英文 slug 目录，添加 project.json。参照现有项目设置 slug、name、summary、tagline。显示名称可以单独修改。links 只列已确认的产品或商店入口，缺少时省略。
+1. 在 content/projects/ 下创建稳定的小写英文 slug 目录，添加 project.json。参照现有项目设置 slug、name、summary、tagline。可选的 icon、category、pitch 分别用于产品图标、类型和作品卡片说明。主推作品由 content/site.json 的 featured 指定。显示名称可以单独修改。links 只列已确认的产品或商店入口，缺少时省略。App Store 和 Google Play 链接可分别设置 store 为 app-store 或 google-play，首页及详情页自动使用对应官方徽章。
 2. 添加 overview.html，按需添加 visual.html 并在 content/site.json 的 assets 中登记本地图片。视觉素材可省略。
 3. 将已有原文分别保存为 HTML 片段，按实际资料在 pages 中登记 privacy、terms、support、delete-account。每个正文包含自己的标题。如果仅有产品官方客服邮箱，support 片段可配合 support_email 自动生成标题和邮件链接。原文不要包含站点外壳或追踪脚本。若有原站地址，在 originals 中记录。
 4. 经确认收录后，将 slug 加入 content/site.json 的 projects 数组，构建会自动生成首页卡片、详情、同项目导航和已有文档路径。

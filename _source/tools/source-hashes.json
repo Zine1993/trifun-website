@@ -3,5 +3,7 @@
   "narraia/terms": "6c8900b0feb2a5d17a379d9a8d6caa66dcd05fe493c3cc419f0892ebaf91f8ff",
   "narraia/delete-account": "30f8d2ac75a607af322b381268f711f050a0f1a613713d2dcc91d97394d75a1a",
   "petcrossstitch/privacy": "063de984a1c9419cc89f2215c8182ba9566885a26fcfb2c99760f646aa5c6e9a",
-  "petcrossstitch/support": "4822ced8e1287eb1b1743b7a6ff1d6cfeb8b384636419780028f275c29444a3f"
+  "petcrossstitch/support": "4822ced8e1287eb1b1743b7a6ff1d6cfeb8b384636419780028f275c29444a3f",
+  "blocks-and-worms/privacy": "f557f77f371e0fe8fe0a4181c5097cceeb51e600f458e12e8862bb4c0cd11278",
+  "blocks-and-worms/delete-account": "819206c39d61d0ffad381f4d4a0bb82390223392e799592b21da0a09d5d41730"
 }
