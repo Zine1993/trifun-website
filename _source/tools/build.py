@@ -6,6 +6,7 @@ import tempfile
 from html import escape
 from pathlib import Path
 from string import Template
+from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
@@ -118,7 +119,7 @@ def render_project(out, project):
     <p class="project-description">{escape(project["summary"])}</p>{overview}
     {products}</div>{visual(project)}</div>
     {project_nav(project)}</main>'''
-    page(out, slug + "/index.html", base, name + " · trifun", project["summary"], main)
+    page(out, slug + "/index.html", base, project.get("page_title", name + " · trifun"), project["summary"], main)
     for kind, source in project["pages"].items():
         label = LABELS[kind]
         body = read_content(project["folder"] / source)
@@ -161,12 +162,24 @@ def build(out):
          f'<main class="container privacy-content" id="main"><h1>{missing}</h1>{back}</main>')
     # GitHub Pages serves .html documents at clean URLs. Also provide the full
     # document at its trailing-slash spelling, with the same canonical URL.
-    for route in ["privacy"] + [
+    documents = ["privacy"] + [
         f"{project['slug']}/{kind}" for project in projects for kind in project["pages"]
-    ]:
+    ]
+    for route in documents:
         alias = out / route / "index.html"
         alias.parent.mkdir(parents=True)
         shutil.copyfile(out / (route + ".html"), alias)
+
+    routes = ["/"] + [f"/{project['slug']}/" for project in projects]
+    routes.extend("/" + route for route in documents)
+    # Opposite Go's standalone policy is its only current page.
+    routes.append("/opposite-go-privacy.html")
+    sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    for route in routes:
+        ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = ORIGIN + route
+    ET.indent(sitemap)
+    ET.ElementTree(sitemap).write(out / "sitemap.xml", encoding="utf-8", xml_declaration=True)
+    (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {ORIGIN}/sitemap.xml\n")
 
 
 if __name__ == "__main__":
