@@ -151,7 +151,7 @@ def build(out):
         featured=card(featured, featured=True),
         cards="\n".join(card(p) for p in projects if p is not featured), contact=escape(SITE["contact"]),
     )
-    page(out, "index.html", "/", "trifun · Independent development studio", "trifun · 独立开发工作室",
+    page(out, "index.html", "/", "trifun · Independent Developer", "trifun · 个人开发者",
          "Games, interactive fiction and creative tools from trifun.", home)
     page(out, "privacy.html", "/privacy", "Website privacy · trifun", "网站隐私说明 · trifun",
          "Website privacy and email contact at trifun.", (CONTENT / "website-privacy.html").read_text())
