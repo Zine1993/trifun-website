@@ -84,7 +84,7 @@ def card(project, featured=False):
     slug = project["slug"]
     name = escape(project["name"])
     category = bilingual(**project["category"]) if project.get("category") else ""
-    details = link(f"/{slug}/", bilingual("Project details", "查看项目") + ' <span aria-hidden="true">→</span>', "project-link")
+    details = link(f"/{slug}/", bilingual("Project details", "查看项目"), "project-link")
     style = "feature" if featured else "work-card"
     return f'''<article class="{style}" id="{slug}"><div class="artwork">{visual(project)}</div>
     <div class="project-body"><div class="product-identity">{product_icon(project)}

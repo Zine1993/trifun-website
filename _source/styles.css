@@ -27,7 +27,7 @@ header { border-bottom: 1px solid var(--line); background: var(--paper); }
 .wordmark { font: 800 36px/.95 var(--display); letter-spacing: -.08em; }
 .desktop { gap: 34px; }
 .desktop a, .footer-inner nav a { padding-block: 10px; font-size: 14px; }
-.desktop a:hover, .footer-inner nav a:hover, .project-link:hover, .email-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.desktop a:hover, .footer-inner nav a:hover, .email-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .header-actions { gap: 10px; }
 #language { min-width: 52px; min-height: 38px; border: 1px solid #b6bcb3; border-radius: 22px; color: var(--ink); background: transparent; font-size: 14px; }
 #language:hover { background: #e9ece4; }
@@ -60,8 +60,32 @@ header { border-bottom: 1px solid var(--line); background: var(--paper); }
 .google-play img { flex: none; width: 155px; max-width: none; height: 60px; margin-block: -8px; }
 .web-link { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 7px 15px; color: #fff; background: #203d34; border-radius: 6px; font-size: 14px; font-weight: 620; }
 .product-links a:hover { opacity: .83; }
-.project-link { display: inline-flex; align-items: center; gap: 13px; min-height: 40px; font-size: 14px; font-weight: 600; }
-.feature .project-link { margin-top: 12px; }
+.project-link {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid #a8b9af;
+  border-radius: 999px;
+  background: #f2f5ec;
+  color: #203d34;
+  font-size: 14px;
+  font-weight: 600;
+}
+.project-link::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+.project-link:hover { background: #dde7d9; border-color: #718b7a; }
+.feature .project-link { margin-top: 14px; background: #f2f5ec; border-color: transparent; }
+.feature .project-link:hover { background: #dae8d5; }
 .more-heading { padding: 34px 0 16px; }
 .more-heading h2, .studio-inner h2 { font-size: clamp(24px, 2.2vw, 32px); letter-spacing: -.045em; line-height: 1.2; }
 .project-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(15px,2vw,28px); }
