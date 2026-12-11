@@ -56,6 +56,22 @@ header { border-bottom: 1px solid var(--line); background: var(--paper); }
 .amazon-appstore img { width: auto; height: 40px; }
 .google-play { width: 135px; overflow: hidden; }
 .google-play img { flex: none; width: 155px; max-width: none; height: 60px; margin-block: -8px; }
+.product-links:has(> .amazon-appstore) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  max-width: 380px;
+}
+.product-links:has(> .amazon-appstore) .store-badge { width: 100%; }
+.product-links:has(> .amazon-appstore) img { width: 100%; height: auto; aspect-ratio: 3 / 1; }
+/* The visible Google Play badge occupies 564 × 168 px of its 646 × 250 px PNG. */
+.product-links:has(> .amazon-appstore) .google-play { position: relative; }
+.product-links:has(> .amazon-appstore) .google-play img {
+  position: absolute;
+  width: calc(100% * 646 / 564);
+  aspect-ratio: calc(3 * 646 / 564 * 168 / 250);
+  margin: 0;
+}
 .web-link { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 7px 15px; color: #fff; background: #203d34; border-radius: 6px; font-size: 14px; font-weight: 620; }
 .product-links a:hover { opacity: .83; }
 .project-link {
@@ -159,18 +175,7 @@ footer { padding: 28px 0 18px; }
   .studio-note { margin-top: 30px; padding-block: 30px; }
 }
 @media (max-width: 900px) {
-  .product-links:has(> .amazon-appstore) {
-    display: grid;
-    grid-template-columns: minmax(0, 120fr) minmax(0, 135fr) minmax(0, 136fr);
-    width: 100%;
-    max-width: 364px;
-    gap: 6px;
-  }
-  .product-links:has(> .amazon-appstore) .store-badge,
-  .product-links:has(> .amazon-appstore) img { width: 100%; }
-  .product-links:has(> .amazon-appstore) img { height: auto; }
-  /* Google Play's source image includes transparent padding around the badge. */
-  .product-links:has(> .amazon-appstore) .google-play img { width: calc(100% * 155 / 135); }
+  .product-links:has(> .amazon-appstore) { max-width: 336px; gap: 6px; }
 }
 @media(max-width:365px) {
   .feature .project-body { padding: 15px; }
