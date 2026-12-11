@@ -158,6 +158,20 @@ footer { padding: 28px 0 18px; }
   .studio-inner { grid-template-columns: 1fr; gap: 24px; }
   .studio-note { margin-top: 30px; padding-block: 30px; }
 }
+@media (max-width: 900px) {
+  .product-links:has(> .amazon-appstore) {
+    display: grid;
+    grid-template-columns: minmax(0, 120fr) minmax(0, 135fr) minmax(0, 136fr);
+    width: 100%;
+    max-width: 364px;
+    gap: 6px;
+  }
+  .product-links:has(> .amazon-appstore) .store-badge,
+  .product-links:has(> .amazon-appstore) img { width: 100%; }
+  .product-links:has(> .amazon-appstore) img { height: auto; }
+  /* Google Play's source image includes transparent padding around the badge. */
+  .product-links:has(> .amazon-appstore) .google-play img { width: calc(100% * 155 / 135); }
+}
 @media(max-width:365px) {
   .feature .project-body { padding: 15px; }
   .feature .product-links { gap: 4px; }
