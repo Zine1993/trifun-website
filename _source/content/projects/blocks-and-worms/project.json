@@ -9,6 +9,11 @@
   "summary": "Tap to rotate a piece, then drag it onto the board. Match each worm to a hole while leaving space for the shapes still in your tray.",
   "links": [
     {
+      "url": "https://apps.apple.com/us/app/blocks-worms-block-puzzle/id6843872385",
+      "store": "app-store",
+      "label": "Download on the App Store"
+    },
+    {
       "url": "https://play.google.com/store/apps/details?id=com.trifun.blockworm",
       "store": "google-play",
       "label": "Get it on Google Play"
