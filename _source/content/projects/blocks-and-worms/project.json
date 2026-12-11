@@ -17,6 +17,10 @@
       "url": "https://play.google.com/store/apps/details?id=com.trifun.blockworm",
       "store": "google-play",
       "label": "Get it on Google Play"
+    },
+    {
+      "url": "https://www.amazon.com/dp/B0HTKDJZFQ",
+      "label": "Get it on the Amazon Appstore"
     }
   ],
   "pages": {
