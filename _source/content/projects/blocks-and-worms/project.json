@@ -20,7 +20,8 @@
     },
     {
       "url": "https://www.amazon.com/dp/B0HTKDJZFQ",
-      "label": "Get it on the Amazon Appstore"
+      "store": "amazon-appstore",
+      "label": "Available at Amazon Appstore"
     }
   ],
   "pages": {

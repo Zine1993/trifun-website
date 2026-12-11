@@ -60,7 +60,11 @@ def visual(project):
 
 def product_links(project, home=False):
     links = []
-    badges = {"app-store": "app-store.svg", "google-play": "google-play.png"}
+    badges = {
+        "app-store": "app-store.svg",
+        "google-play": "google-play.png",
+        "amazon-appstore": "amazon-appstore.png",
+    }
     for item in project.get("links", []):
         if home and item.get("detail_only"):
             continue

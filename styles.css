@@ -53,6 +53,7 @@ header { border-bottom: 1px solid var(--line); background: var(--paper); }
 .product-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .store-badge { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 6px; }
 .app-store img { width: 120px; height: 40px; }
+.amazon-appstore img { width: auto; height: 40px; }
 .google-play { width: 135px; overflow: hidden; }
 .google-play img { flex: none; width: 155px; max-width: none; height: 60px; margin-block: -8px; }
 .web-link { display: inline-flex; align-items: center; gap: 10px; min-height: 42px; padding: 7px 15px; color: #fff; background: #203d34; border-radius: 6px; font-size: 14px; font-weight: 620; }
@@ -86,7 +87,7 @@ header { border-bottom: 1px solid var(--line); background: var(--paper); }
 .more-heading { padding: 34px 0 16px; }
 .more-heading h2, .studio-inner h2 { font-size: clamp(24px, 2.2vw, 32px); letter-spacing: -.045em; line-height: 1.2; }
 .project-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(15px,2vw,28px); }
-.work-card { display: flex; flex-direction: column; min-width: 0; border-bottom: 1px solid var(--line); }
+.work-card { display: flex; flex-direction: column; min-width: 0; border-bottom: 1px solid var(--line); container-type: inline-size; }
 .work-card .artwork { aspect-ratio: 2.25; border-radius: 12px; overflow: hidden; }
 .work-card .artwork>*, .block-visual img { width: 100%; height: 100%; }
 .block-visual img { object-fit: cover; }
@@ -99,6 +100,10 @@ header { border-bottom: 1px solid var(--line); background: var(--paper); }
 .work-card h2 { font-size: clamp(25px, 2.6vw, 38px); line-height: 1.1; letter-spacing: -.055em; }
 .work-card .product-icon { width: 48px; height: 48px; }
 .work-card .pitch { max-width: 55ch; }
+@container (max-width: 560px) {
+  .product-links:has(.amazon-appstore) { grid-column: 1 / -1; }
+  .product-links:has(.amazon-appstore) + .project-link { justify-self: start; margin-top: 8px; }
+}
 .studio-note { margin-top: 60px; padding: 48px 0; background: #e9ece3; }
 .studio-inner { display: grid; grid-template-columns: 1.3fr 1fr; gap: 12%; }
 .studio-inner p, .email-link { margin-top: 12px; color: var(--muted); max-width: 49ch; }
